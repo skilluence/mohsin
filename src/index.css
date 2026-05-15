@@ -1,0 +1,173 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  /* Background scale */
+  --color-bg:        #09090B;
+  --color-surface:   #111115;
+  --color-elevated:  #161619;
+  --color-border:    rgba(255, 255, 255, 0.07);
+
+  /* Amber accent */
+  --color-amber:     #E49B2E;
+  --color-amber-bright: #F5C060;
+  --color-amber-muted:  #C07A18;
+  --color-amber-dim: rgba(228, 155, 46, 0.09);
+  --color-amber-border: rgba(228, 155, 46, 0.20);
+
+  /* Text scale */
+  --color-text-primary:   #FAFAFA;
+  --color-text-secondary: #A1A1AA;
+  --color-text-muted:     #555558;
+
+  /* Fonts */
+  --font-sans: 'Manrope', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ─── Base: resets + global element styles ─── */
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #09090B;
+    color: #A1A1AA;
+    font-family: 'Manrope', system-ui, sans-serif;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Manrope', system-ui, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #FAFAFA;
+  }
+
+  /* Barely-there ambient blobs */
+  body::before {
+    content: '';
+    position: fixed;
+    top: -25%;
+    left: -15%;
+    width: 65%;
+    height: 65%;
+    background: radial-gradient(ellipse, rgba(228, 155, 46, 0.055) 0%, transparent 68%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    bottom: -25%;
+    right: -15%;
+    width: 60%;
+    height: 60%;
+    background: radial-gradient(ellipse, rgba(228, 155, 46, 0.03) 0%, transparent 68%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  ::-webkit-scrollbar { width: 3px; }
+  ::-webkit-scrollbar-track { background: #09090B; }
+  ::-webkit-scrollbar-thumb { background: #2a2a2e; border-radius: 2px; }
+
+  ::selection {
+    background: rgba(228, 155, 46, 0.25);
+    color: #FAFAFA;
+  }
+}
+
+/* ─── Components: reusable UI classes ─── */
+@layer components {
+  .glass {
+    background: rgba(17, 17, 21, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+
+  .glass-hover {
+    transition:
+      transform 280ms cubic-bezier(0.4, 0, 0.2, 1),
+      border-color 280ms cubic-bezier(0.4, 0, 0.2, 1),
+      background 280ms cubic-bezier(0.4, 0, 0.2, 1),
+      box-shadow 280ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Hover border picks up the amber accent — subtle but intentional */
+  .glass-hover:hover {
+    transform: scale(1.02);
+    background: rgba(22, 22, 27, 0.88);
+    border-color: rgba(228, 155, 46, 0.18);
+    box-shadow:
+      0 0 0 1px rgba(228, 155, 46, 0.07),
+      0 16px 48px rgba(0, 0, 0, 0.5),
+      inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  }
+
+  .section-sep {
+    height: 1px;
+    background: linear-gradient(
+      to right,
+      transparent,
+      rgba(255, 255, 255, 0.06) 20%,
+      rgba(255, 255, 255, 0.06) 80%,
+      transparent
+    );
+  }
+
+  /* Single amber-to-gold gradient — used only on hero name accent */
+  .gradient-text {
+    background-image: linear-gradient(135deg, #E49B2E 0%, #F5C060 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Amber solid accent text — used on section headings */
+  .accent-text {
+    color: #E49B2E;
+  }
+
+  .section-label {
+    display: block;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 0.67rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: rgba(228, 155, 46, 0.55);
+    margin-bottom: 0.9rem;
+  }
+
+  /* Amber accent pill */
+  .amber-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.375rem 0.875rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(228, 155, 46, 0.22);
+    background: rgba(228, 155, 46, 0.07);
+    color: #E49B2E;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+}
